@@ -43,8 +43,8 @@ Do not commit real passwords to a public repository.
 
 The default MQTT configuration is:
 
-- Broker: `103.10.231.139`
-- Port: `5683`
+- Broker: `publich_IP`
+- Port: `1883`
 - Sensor publish topic: `home/sensor`
 - Status command and response topic: `home/status`
 - Client ID: `ESP8266_home_Node`
@@ -71,7 +71,7 @@ Publish `status` or `get_status` to `home/status` to request a status response:
   "status": "connected",
   "wifi_connected": true,
   "ip": "192.168.1.100",
-  "version": "1.0.3"
+  "version": "1.0.1"
 }
 ```
 
@@ -80,10 +80,10 @@ Publish `status` or `get_status` to `home/status` to request a status response:
 OTA configuration is compiled into `src/main.cpp`:
 
 ```cpp
-#define FIRMWARE_VERSION "1.0.3"
+#define FIRMWARE_VERSION "1.0.1"
 
-const char* otaHost = "103.10.231.139";
-const uint16_t otaPort = 5680;
+const char* otaHost = "public_IP";
+const uint16_t otaPort = 80;
 const char* otaVersionPath = "/home/esp8266/firmware/version.txt";
 const char* otaFirmwarePath = "/home/esp8266/firmware/firmware.bin";
 ```
@@ -91,14 +91,14 @@ const char* otaFirmwarePath = "/home/esp8266/firmware/firmware.bin";
 The OTA server must provide:
 
 ```text
-http://103.10.231.139:5680/home/esp8266/firmware/version.txt
-http://103.10.231.139:5680/home/esp8266/firmware/firmware.bin
+http://publich_IP:80/home/esp8266/firmware/version.txt
+http://publich_IP:80/home/esp8266/firmware/firmware.bin
 ```
 
 `version.txt` contains only the server firmware version:
 
 ```text
-1.0.3
+1.0.1
 ```
 
 `firmware.bin` must be a valid ESP8266 firmware binary built for this board.
